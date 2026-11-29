@@ -1,0 +1,15 @@
+# Conda environment for JOPP-3D. Create it, then install the Python packages:
+#   conda env create -f environment.yml
+#   conda activate jopp3d
+#   bash install.sh
+name: jopp3d
+channels:
+  - nvidia/label/cuda-11.4.1   # first, so every CUDA package comes from the 11.4 release
+  - conda-forge
+dependencies:
+  - python=3.8.19
+  - pip=24.0
+  - gxx=9.5.0                  # compiler for MinkowskiEngine and pointnet2
+  - cuda-toolkit=11.4.1        # nvcc for the CUDA extensions (PyTorch uses CUDA 11.3 wheels)
+  - cuda-nvcc=11.4.100
+  - anaconda::openblas-devel   # BLAS for MinkowskiEngine

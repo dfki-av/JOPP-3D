@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+*.so
+
+# Environments and editors
+.venv/
+.idea/
+.vscode/
+*.code-workspace
+.ipynb_checkpoints/
+
+# Data, outputs and checkpoints stay out of git (anchored: third_party/mask3d/conf/data/ is code)
+/data/
+/outputs/
+/checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.ply
+*.npy
+*.pkl
+!jopp3d/**/assets/*.npy

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jopp3d"
+version = "0.1.0"
+description = "JOPP-3D: Joint Open Vocabulary Semantic Segmentation on Point Clouds and Panoramas (WACV 2027)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "scipy",
+    "opencv-python-headless",
+    "open3d",
+    "pandas",
+    "tqdm",
+]
+
+[project.urls]
+repository = "https://github.com/dfki-av/JOPP-3D"
+
+[tool.setuptools.packages.find]
+include = ["jopp3d*"]
+
+[tool.setuptools.package-data]
+"jopp3d.tangent" = ["assets/*.npy"]
+"jopp3d.datasets" = ["assets/*.txt"]

@@ -1,0 +1,20 @@
+# JOPP-3D queries for S3DIS: label,prompt[,select]
+#
+# One query per class, using the class name; "board" is queried as "whiteboard".
+# select: argmax (default)  each proposal goes to the argmax line whose prompt it matches best
+#         top:N             the N proposals most similar to this prompt
+#         conf:T            every proposal whose similarity to this prompt is >= T
+# Lines are painted in order, so later lines overwrite earlier ones where
+# proposals overlap. Points that no query claims are labelled clutter.
+wall,wall
+floor,floor
+ceiling,ceiling
+beam,beam
+column,column
+window,window
+door,door
+table,table
+chair,chair
+sofa,sofa
+bookcase,bookcase
+board,whiteboard
