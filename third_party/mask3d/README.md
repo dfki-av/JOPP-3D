@@ -1,6 +1,6 @@
 # Mask3D (class-agnostic proposals)
 
-This is the class-agnostic Mask3D model that JOPP-3D runs from scratch
+This is the class-agnostic Mask3D model that JOPP-3D runs locally
 (`run_inference.py --mask3d`, `scripts/compute_mask3d_proposals.py`). The default
 setting does not need it, because it uses the S3DIS predictions released by the
 Mask3D authors.

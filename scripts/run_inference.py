@@ -7,9 +7,9 @@ semantic alignment -> querying -> 3D-to-panorama propagation.
 Two switches choose the point cloud and the proposals:
     --no-reconstruct --no-mask3d   S3DIS room cloud, precomputed proposals
                                    (Mask3D's released S3DIS predictions)
-    --no-reconstruct --mask3d      S3DIS room cloud, Mask3D run from scratch
+    --no-reconstruct --mask3d      S3DIS room cloud, Mask3D run locally
     --reconstruct --mask3d         cloud reconstructed from the tangent views,
-                                   Mask3D run from scratch
+                                   Mask3D run locally
 Precomputed proposals exist only for the dataset point clouds, so --reconstruct
 implies --mask3d. Switches left out are asked for in a terminal; otherwise the
 first setting is used.
@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--model", choices=["jopp3d", "jopp3d_f"], default="jopp3d",
                     help="jopp3d: Mask3D proposals; jopp3d_f: SAM masks merged in 3D")
     switch(ap, "reconstruct", "use the point cloud reconstructed from the tangent views")
-    switch(ap, "mask3d", "run Mask3D from scratch instead of using the precomputed proposals")
+    switch(ap, "mask3d", "run Mask3D locally instead of using the precomputed proposals")
     ap.add_argument("--mask3d-checkpoint", help="Mask3D checkpoint, e.g. area5_scannet_pretrained.ckpt")
     ap.add_argument("--download-dir", help="cache for Mask3D's released predictions "
                                            "(default: <data-dir>/mask3d_release_download)")
@@ -91,7 +91,7 @@ def main():
         if reconstruct and args.mask3d is False:
             ap.error("precomputed proposals exist only for the dataset point clouds; --reconstruct needs --mask3d")
         mask3d = True if reconstruct else (args.mask3d if args.mask3d is not None else ask(
-            "Run Mask3D from scratch instead of using the precomputed proposals?"))
+            "Run Mask3D locally instead of using the precomputed proposals?"))
         source = "mask3d" if mask3d else "precomputed"
     proposals = pipeline.proposal_set(pointcloud, source)
     if not args.s3dis_root and ((not reconstruct and "pointcloud" in stages)

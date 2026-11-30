@@ -65,8 +65,8 @@ into `area_5a` and `area_5b`. You need:
 ```
 
 By default, JOPP-3D runs on the S3DIS room point clouds with the instance predictions that
-Mask3D's authors released for S3DIS Area 5 with their ScanNet-pretrained model
-([visualization files](https://omnomnom.vision.rwth-aachen.de/data/mask3d/visualizations/s3dis/scannet_pretrained/area_5/)).
+Mask3D's authors released for S3DIS Area 5, from their model pre-trained on ScanNet and trained
+on S3DIS ([`scannet_pretrained` visualization files](https://omnomnom.vision.rwth-aachen.de/data/mask3d/visualizations/s3dis/scannet_pretrained/area_5/)).
 `run_inference.py` builds both: it converts each room's `.txt` cloud to `pointcloud.ply`
 (`scripts/prepare_s3dis_pointclouds.py`), downloads the room's Mask3D visualization files and
 transfers their instances onto the cloud's points (`scripts/convert_mask3d_release.py`). To run
@@ -101,11 +101,12 @@ script asks.
 | setting | point cloud | proposals | flags |
 |---|---|---|---|
 | JOPP-3D (default) | S3DIS cloud | precomputed Mask3D instances | `--no-reconstruct --no-mask3d` |
-| JOPP-3D | S3DIS cloud | Mask3D run from scratch | `--no-reconstruct --mask3d` |
-| JOPP-3D, reconstruction | reconstructed from the tangent views | Mask3D run from scratch | `--reconstruct --mask3d` |
+| JOPP-3D | S3DIS cloud | Mask3D run locally | `--no-reconstruct --mask3d` |
+| JOPP-3D, reconstruction | reconstructed from the tangent views | Mask3D run locally | `--reconstruct --mask3d` |
 | JOPP-3D(f) | either | SAM masks merged in 3D | `--model jopp3d_f [--reconstruct]` |
 
-Mask3D from scratch needs `--mask3d-checkpoint checkpoints/area5_scannet_pretrained.ckpt`.
+Running Mask3D locally needs `--mask3d-checkpoint checkpoints/area5_scannet_pretrained.ckpt`
+(Mask3D's S3DIS Area-5 model, pre-trained on ScanNet).
 Precomputed instances exist only for the S3DIS clouds, so `--reconstruct` requires `--mask3d`.
 Use `--stages` to run a subset of stages. Tangent views, point clouds, proposals and features
 that already exist are reused unless you pass `--overwrite`; querying and the panoramas are
@@ -118,7 +119,7 @@ Each stage also has its own script:
 | `scripts/decompose_panoramas.py` | tangential decomposition (`--reconstruct` also writes the reconstructed cloud) |
 | `scripts/prepare_s3dis_pointclouds.py` | S3DIS room txt → `pointcloud.ply` |
 | `scripts/convert_mask3d_release.py` | Mask3D's released S3DIS predictions → `proposals/mask3d_release.npz` |
-| `scripts/compute_mask3d_proposals.py` | Mask3D from scratch |
+| `scripts/compute_mask3d_proposals.py` | Mask3D run locally |
 | `scripts/compute_sam3d_proposals.py` | JOPP-3D(f) proposals |
 | `scripts/compute_features.py` | semantic alignment (`--no-sam-mask` for plain crops, `--top-k` for K) |
 | `scripts/query.py` | querying, see below |

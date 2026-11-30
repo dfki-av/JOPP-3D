@@ -1,4 +1,4 @@
-"""Class-agnostic 3D instance proposals from Mask3D, run from scratch.
+"""Class-agnostic 3D instance proposals from Mask3D, run locally.
 
 Mask3D runs on a scene's point cloud, e.g. the one reconstructed from the
 tangent views, instead of using the released S3DIS predictions

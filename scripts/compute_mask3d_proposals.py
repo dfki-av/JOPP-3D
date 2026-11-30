@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Run Mask3D from scratch on processed scenes.
+"""Run Mask3D locally on processed scenes.
 
 Writes <scene>/proposals/mask3d.npz for the dataset cloud, or
 <scene>/proposals/mask3d_reconstructed.npz for the cloud reconstructed from

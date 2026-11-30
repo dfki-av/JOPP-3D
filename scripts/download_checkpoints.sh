@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download the checkpoints JOPP-3D uses into ./checkpoints (or the directory given as $1).
 #   sam_vit_h_4b8939.pth             Segment Anything ViT-H (semantic alignment, JOPP-3D(f) proposals)
-#   area5_scannet_pretrained.ckpt    Mask3D for S3DIS Area 5 (only for running Mask3D from scratch)
+#   area5_scannet_pretrained.ckpt    Mask3D for S3DIS Area 5, pre-trained on ScanNet (only for running Mask3D locally)
 # CLIP ViT-L/14@336px is downloaded automatically on first use.
 set -euo pipefail
 DIR="${1:-checkpoints}"

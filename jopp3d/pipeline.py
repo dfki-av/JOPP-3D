@@ -2,7 +2,7 @@
 
 The stages run in this order: tangent views, point cloud (the S3DIS room cloud or
 one reconstructed from the tangent views), class-agnostic proposals (Mask3D's
-released S3DIS predictions, Mask3D run from scratch, or SAM masks merged in 3D),
+released S3DIS predictions, Mask3D run locally, or SAM masks merged in 3D),
 semantic alignment, querying and panoramas.
 """
 import os

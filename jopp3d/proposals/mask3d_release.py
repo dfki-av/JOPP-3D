@@ -1,7 +1,7 @@
 """Mask3D's released S3DIS predictions, transferred onto the S3DIS room clouds.
 
-The Mask3D authors released their S3DIS Area 5 predictions (ScanNet-pretrained,
-S3DIS-finetuned model) as pyviz3d visualizations, one folder per room::
+The Mask3D authors released their S3DIS Area 5 predictions (model pre-trained on
+ScanNet and trained on S3DIS) as pyviz3d visualizations, one folder per room::
 
     <RELEASE_URL>/area_5/Area_5_<room>/{RGB Input,Instances (GT),Instances (Mask3D)}.bin
 
