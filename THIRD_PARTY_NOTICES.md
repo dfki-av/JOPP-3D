@@ -77,7 +77,7 @@ The precomputed S3DIS proposals (`proposals/mask3d_release.npz`) are derived fro
 S3DIS Area-5 instance predictions released by the Mask3D authors (J. Schult et al.,
 "Mask3D: Mask Transformer for 3D Semantic Instance Segmentation", ICRA 2023,
 https://github.com/JonasSchult/Mask3D, MIT License).
-`scripts/convert_mask3d_release.py` regenerates them from that release.
+`scripts/convert_mask3d_release.py` generates them from that release.
 
 ## Spherical-Package (BSD 3-Clause)
 

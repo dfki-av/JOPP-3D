@@ -7,7 +7,7 @@ with ``<data-dir>/<scene>/pointcloud.ply`` (scripts/prepare_s3dis_pointclouds.py
 
 Example:
     python scripts/convert_mask3d_release.py --s3dis-root /data/Stanford3dDataset_v1.2_Aligned \\
-        --area area_5a --data-dir data/s3dis/area_5a --download-dir data/mask3d_release
+        --area area_5a --data-dir data/s3dis/area_5a --download-dir data/s3dis/mask3d_release_download
 """
 import argparse
 import os

@@ -64,13 +64,23 @@ into `area_5a` and `area_5b`. You need:
 <s3dis-root>/Area_5/<room>/Annotations/
 ```
 
-By default, JOPP-3D runs on the S3DIS point clouds with the instances Mask3D's authors released
-for S3DIS. The dataset point clouds and their precomputed Mask3D instances can be found
-[here](https://github.com/dfki-av/JOPP-3D). Unpack them into `data/s3dis/`. If they are missing, `run_inference.py`
-builds both: it converts the clouds from your S3DIS copy and transfers Mask3D's released
-predictions onto them (`scripts/convert_mask3d_release.py`).
+By default, JOPP-3D runs on the S3DIS room point clouds with the instance predictions that
+Mask3D's authors released for S3DIS Area 5 with their ScanNet-pretrained model
+([visualization files](https://omnomnom.vision.rwth-aachen.de/data/mask3d/visualizations/s3dis/scannet_pretrained/area_5/)).
+`run_inference.py` builds both: it converts each room's `.txt` cloud to `pointcloud.ply`
+(`scripts/prepare_s3dis_pointclouds.py`), downloads the room's Mask3D visualization files and
+transfers their instances onto the cloud's points (`scripts/convert_mask3d_release.py`). To run
+only this preprocessing for an area:
 
-Support for ToF-360 will follow.
+```bash
+python scripts/run_inference.py --stanford-root /data/stanford-2d-3d-s \
+    --s3dis-root /data/Stanford3dDataset_v1.2_Aligned --area area_5a --data-dir data/s3dis \
+    --stages pointcloud,proposals --no-reconstruct --no-mask3d
+```
+
+The downloads are cached in `data/s3dis/mask3d_release_download/Area_5_<room>/`. If you fetch
+them yourself, put each room's `RGB Input.bin`, `Instances (GT).bin` and `Instances (Mask3D).bin`
+there.
 
 ## Running JOPP-3D
 
